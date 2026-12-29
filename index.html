@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mahfuzan Hadi Wicaksono, backend engineer</title>
-    <meta name="description" content="Portfolio of Mahfuzan Hadi Wicaksono, a backend engineer working with PHP, CodeIgniter, MySQL, C#, ASP.NET MVC and SQL Server.">
+    <title>Mahfuzan Hadi Wicaksono, software engineer</title>
+    <meta name="description" content="Portfolio of Mahfuzan Hadi Wicaksono, a software engineer working with PHP, Laravel, Magento 2, Go (Golang), Python, MySQL and RabbitMQ.">
     <meta name="theme-color" content="#142036">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,18 +28,63 @@
         <section class="intro">
             <div class="pitch">
                 <h1>I build what’s under the screen</h1>
-                <p>Backend engineer. PHP, CodeIgniter and MySQL, plus C# with SQL Server.</p>
+                <p>Software engineer since 2021. PHP, Laravel, Magento 2, Go (Golang) and MySQL.</p>
                 <div class="chooser" role="group" aria-label="Choose a system to take apart">
-                    <button type="button" data-system="clinic" data-screens="5" aria-pressed="true">Clinical Information System</button>
+                    <button type="button" data-system="goldstore" data-screens="5" aria-pressed="true">Jewellery Store Management System</button>
+                    <button type="button" data-system="staffcards" data-screens="3" aria-pressed="false">Staff Digital Business Cards</button>
+                    <button type="button" data-system="friday" data-screens="4" aria-pressed="false">Friday, an expense bot</button>
+                    <button type="button" data-system="clinic" data-screens="5" aria-pressed="false">Clinical Information System</button>
                     <button type="button" data-system="gym" data-screens="4" aria-pressed="false">Muscle Gym Management System</button>
                     <button type="button" data-system="monitoring" data-screens="5" aria-pressed="false">Reasons 6 Customer Monitoring</button>
                     <button type="button" data-system="contract" data-screens="3" aria-pressed="false">Contract Bill Reminder System</button>
                 </div>
-                <button class="button" type="button" id="open-chosen" data-opens="clinic-screens">See 5 screens</button>
+                <button class="button" type="button" id="open-chosen" data-opens="goldstore-screens">See 5 screens</button>
             </div>
 
             <div class="cutaways" aria-live="polite">
-                <div class="cutaway" data-cutaway="clinic">
+                <div class="cutaway" data-cutaway="goldstore">
+                    <div class="stack" aria-hidden="true">
+                        <div class="sheets">
+                            <div class="sheet data"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="sheet code" data-count="6"><b>Sales</b><b>Products</b><b>Categories</b><b>Customers</b><b>Reports</b><b>Users</b></div>
+                            <div class="sheet screen"><img src="img/portfolio/thumbs/goldstore-dashboard.webp" width="960" height="480" alt=""></div>
+                        </div>
+                    </div>
+                    <dl class="names">
+                        <div class="name-screen"><dt>The screen</dt><dd>What staff see in the 4 jewellery stores that use it</dd></div>
+                        <div class="name-code"><dt>Laravel 12</dt><dd>Sales, products, customers, reports, and an API that syncs products to a second site</dd></div>
+                        <div class="name-data"><dt>MySQL</dt><dd>Locks payments and product codes, so two people can’t clash</dd></div>
+                    </dl>
+                </div>
+                <div class="cutaway" data-cutaway="staffcards" hidden>
+                    <div class="stack" aria-hidden="true">
+                        <div class="sheets">
+                            <div class="sheet data"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="sheet code" data-count="6"><b>Cards</b><b>QR codes</b><b>Contacts</b><b>Imports</b><b>Rate limits</b><b>Emails</b></div>
+                            <div class="sheet screen"><img src="img/portfolio/thumbs/staffcards.webp" width="960" height="640" alt=""></div>
+                        </div>
+                    </div>
+                    <dl class="names">
+                        <div class="name-screen"><dt>The screen</dt><dd>Phone cards for about 400 of a retailer’s staff</dd></div>
+                        <div class="name-code"><dt>Go (Golang)</dt><dd>Serves each card, QR code and contact file, limits requests per visitor, and imports staff from CSV</dd></div>
+                        <div class="name-data"><dt>MySQL</dt><dd>Fills a missing phone or email from the staff member’s store</dd></div>
+                    </dl>
+                </div>
+                <div class="cutaway" data-cutaway="friday" hidden>
+                    <div class="stack" aria-hidden="true">
+                        <div class="sheets">
+                            <div class="sheet data"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="sheet code" data-count="6"><b>Receipts</b><b>Typed entries</b><b>Categories</b><b>Checks</b><b>Budgets</b><b>Digests</b></div>
+                            <div class="sheet screen"><img src="img/portfolio/thumbs/friday-receipt.webp" width="960" height="640" alt=""></div>
+                        </div>
+                    </div>
+                    <dl class="names">
+                        <div class="name-screen"><dt>The screen</dt><dd>A Telegram chat that logs my spending</dd></div>
+                        <div class="name-code"><dt>Cloudflare Workers</dt><dd>Reads receipts with Gemini, then checks every value before saving</dd></div>
+                        <div class="name-data"><dt>Workers KV</dt><dd>Remembers which shop belongs to which category</dd></div>
+                    </dl>
+                </div>
+                <div class="cutaway" data-cutaway="clinic" hidden>
                     <div class="stack" aria-hidden="true">
                         <div class="sheets">
                             <div class="sheet data"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -72,7 +117,7 @@
                         <div class="sheets">
                             <div class="sheet data"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                             <div class="sheet code" data-count="4"><b>Service orders</b><b>Services</b><b>Parts</b><b>Approvals</b></div>
-                            <div class="sheet screen"><img src="img/portfolio/thumbs/monitoring2.webp" width="960" height="476" alt=""></div>
+                            <div class="sheet screen"><img src="img/portfolio/thumbs/monitoring2-masked.webp" width="960" height="476" alt=""></div>
                         </div>
                     </div>
                     <dl class="names">
@@ -99,8 +144,53 @@
         </section>
 
         <section class="systems" id="projects" aria-labelledby="systems-title">
-            <h2 id="systems-title">Four business systems, layer by layer</h2>
+            <h2 id="systems-title">Seven systems, layer by layer</h2>
             <div class="section-view">
+                <article class="system">
+                    <h3>Jewellery Store Management System</h3>
+                    <div class="band screen">
+                        <img src="img/portfolio/thumbs/goldstore-dashboard.webp" width="960" height="480" alt="" loading="lazy">
+                        <p>jQuery, Bootstrap</p>
+                        <button class="band-action" type="button" data-opens="goldstore-screens" aria-label="See 5 screens of Jewellery Store Management System">See 5 screens</button>
+                    </div>
+                    <div class="band code">
+                        <h4>Laravel 12</h4>
+                        <ul><li>Sales</li><li>Products</li><li>Categories</li><li>Customers</li><li>Reports</li><li>Users</li></ul>
+                    </div>
+                    <div class="band data">
+                        <h4>MySQL</h4>
+                    </div>
+                </article>
+                <article class="system">
+                    <h3>Staff Digital Business Cards</h3>
+                    <div class="band screen">
+                        <img src="img/portfolio/thumbs/staffcards.webp" width="960" height="640" alt="" loading="lazy">
+                        <p>Go templates, CSS</p>
+                        <button class="band-action" type="button" data-opens="staffcards-screens" aria-label="See 3 screens of Staff Digital Business Cards">See 3 screens</button>
+                    </div>
+                    <div class="band code">
+                        <h4>Go (Golang)</h4>
+                        <ul><li>Cards</li><li>QR codes</li><li>Contacts</li><li>Imports</li><li>Rate limits</li><li>Emails</li></ul>
+                    </div>
+                    <div class="band data">
+                        <h4>MySQL</h4>
+                    </div>
+                </article>
+                <article class="system">
+                    <h3>Friday, an expense bot</h3>
+                    <div class="band screen">
+                        <img src="img/portfolio/thumbs/friday-receipt.webp" width="960" height="640" alt="" loading="lazy">
+                        <p>Telegram</p>
+                        <button class="band-action" type="button" data-opens="friday-screens" aria-label="See 4 screens of Friday, an expense bot">See 4 screens</button>
+                    </div>
+                    <div class="band code">
+                        <h4>Cloudflare Workers</h4>
+                        <ul><li>Receipts</li><li>Typed entries</li><li>Categories</li><li>Checks</li><li>Budgets</li><li>Digests</li></ul>
+                    </div>
+                    <div class="band data">
+                        <h4>Workers KV</h4>
+                    </div>
+                </article>
                 <article class="system">
                     <h3>Clinical Information System</h3>
                     <div class="band screen">
@@ -134,7 +224,7 @@
                 <article class="system">
                     <h3>Reasons 6 Customer Monitoring Information System</h3>
                     <div class="band screen">
-                        <img src="img/portfolio/thumbs/monitoring2.webp" width="960" height="476" alt="" loading="lazy">
+                        <img src="img/portfolio/thumbs/monitoring2-masked.webp" width="960" height="476" alt="" loading="lazy">
                         <p>jQuery, Bootstrap</p>
                         <button class="band-action" type="button" data-opens="monitoring-screens" aria-label="See 5 screens of Reasons 6 Customer Monitoring Information System">See 5 screens</button>
                     </div>
@@ -202,12 +292,16 @@
         </section>
 
         <section class="about" id="about">
-            <h2>Hi, you can call me Didi</h2>
+            <h2>About me</h2>
             <div>
-                <p class="about-lead">I’m more of a backend engineer, and I also build for web and mobile. I like finding creative solutions, and I do usability testing and debugging. I manage my own work on independent projects and work well in a team.</p>
+                <p class="about-lead">I build the parts of business software that people don’t see: orders, stock, payments and the data behind them. I work mostly in PHP, and also in Go. I’ve taken systems from the first requirements to launch and staff training, and I build websites and Flutter apps too.</p>
                 <dl>
-                    <div><dt>Backend</dt><dd>PHP, CodeIgniter, C#, ASP.NET MVC</dd></div>
-                    <div><dt>Data</dt><dd>MySQL, SQL Server</dd></div>
+                    <div><dt>Code</dt><dd>PHP, Laravel, Magento 2, CodeIgniter, Go (Golang), Gin, Python, JavaScript, C#, ASP.NET MVC</dd></div>
+                    <div><dt>APIs</dt><dd>REST, GraphQL, RabbitMQ, Google Cloud Pub/Sub, webhooks</dd></div>
+                    <div><dt>Data</dt><dd>MySQL, Redis, SQL Server</dd></div>
+                    <div><dt>Hosting</dt><dd>Docker, Kubernetes, AWS, GitHub Actions, Fastly, Cloudflare Workers</dd></div>
+                    <div><dt>Testing</dt><dd>Locust, Postman, New Relic, Grafana</dd></div>
+                    <div><dt>Commerce</dt><dd>Salesforce Commerce Cloud, Shopify, Shopee, Lazada, TikTok Shop, Blibli</dd></div>
                     <div><dt>Websites</dt><dd>WordPress, WooCommerce, HTML, CSS, jQuery, Bootstrap</dd></div>
                     <div><dt>Mobile</dt><dd>Flutter, Provider, Firebase, REST API</dd></div>
                 </dl>
@@ -215,12 +309,10 @@
         </section>
 
         <section class="contact" id="contact">
-            <h2>Hiring for backend? Let’s talk.</h2>
+            <h2>Hiring an engineer? Let’s talk.</h2>
             <a class="button" href="https://id.linkedin.com/in/mahfuzanhadi" target="_blank" rel="noopener">Message me on LinkedIn</a>
             <ul>
-                <li><a href="https://github.com/mahfuzanhadi" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="https://stackoverflow.com/users/13782568/mfznhd" target="_blank" rel="noopener">Stack Overflow</a></li>
-                <li><a href="https://www.instagram.com/mahfuzanhadi/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://github.com/mahfuzan" target="_blank" rel="noopener">GitHub</a></li>
             </ul>
         </section>
     </main>
@@ -282,6 +374,69 @@
         </div>
     </dialog>
 
+    <dialog class="screens" id="goldstore-screens" aria-labelledby="goldstore-title">
+        <div class="screens-head">
+            <div>
+                <h2 id="goldstore-title">Jewellery Store Management System</h2>
+                <p>Laravel 12, MySQL, jQuery, Bootstrap. Shown with sample data.</p>
+            </div>
+            <button class="button" type="button" data-close>Close</button>
+        </div>
+        <div class="strip" tabindex="0" role="group" aria-label="Screens, scroll sideways">
+            <img src="img/portfolio/goldstore-dashboard.webp" style="--ratio: 1440 / 720" alt="Jewellery Store Management System, dashboard, screen 1 of 5" loading="lazy">
+            <img src="img/portfolio/goldstore-sales.webp" style="--ratio: 1440 / 720" alt="Jewellery Store Management System, sales, screen 2 of 5" loading="lazy">
+            <img src="img/portfolio/goldstore-product.webp" style="--ratio: 1440 / 720" alt="Jewellery Store Management System, product list, screen 3 of 5" loading="lazy">
+            <img src="img/portfolio/goldstore-customer.webp" style="--ratio: 1440 / 720" alt="Jewellery Store Management System, customers, screen 4 of 5" loading="lazy">
+            <img src="img/portfolio/goldstore-report.webp" style="--ratio: 1440 / 720" alt="Jewellery Store Management System, sales report, screen 5 of 5" loading="lazy">
+        </div>
+        <div class="screens-foot">
+            <button class="button" type="button" data-step="-1">Previous</button>
+            <button class="button" type="button" data-step="1">Next</button>
+            <p class="position" aria-live="polite"><span>1</span> of 5</p>
+        </div>
+    </dialog>
+
+    <dialog class="screens" id="staffcards-screens" aria-labelledby="staffcards-title">
+        <div class="screens-head">
+            <div>
+                <h2 id="staffcards-title">Staff Digital Business Cards</h2>
+                <p>Go (Golang), Gin, MySQL, vCard and QR codes. Shown with a sample company and made-up staff.</p>
+            </div>
+            <button class="button" type="button" data-close>Close</button>
+        </div>
+        <div class="strip" tabindex="0" role="group" aria-label="Screens, scroll sideways">
+            <img src="img/portfolio/staffcards-standard.webp" style="--ratio: 780 / 1280" alt="Staff Digital Business Cards, first card design, screen 1 of 3" loading="lazy">
+            <img src="img/portfolio/staffcards-partner.webp" style="--ratio: 780 / 1280" alt="Staff Digital Business Cards, second card design, screen 2 of 3" loading="lazy">
+            <img src="img/portfolio/staffcards-left.webp" style="--ratio: 780 / 1280" alt="Staff Digital Business Cards, page for staff who have left, screen 3 of 3" loading="lazy">
+        </div>
+        <div class="screens-foot">
+            <button class="button" type="button" data-step="-1">Previous</button>
+            <button class="button" type="button" data-step="1">Next</button>
+            <p class="position" aria-live="polite"><span>1</span> of 3</p>
+        </div>
+    </dialog>
+
+    <dialog class="screens" id="friday-screens" aria-labelledby="friday-title">
+        <div class="screens-head">
+            <div>
+                <h2 id="friday-title">Friday, an expense bot</h2>
+                <p>JavaScript, Cloudflare Workers, Workers KV, Telegram and Gemini APIs. Real bot replies, shown with sample data.</p>
+            </div>
+            <button class="button" type="button" data-close>Close</button>
+        </div>
+        <div class="strip" tabindex="0" role="group" aria-label="Screens, scroll sideways">
+            <img src="img/portfolio/friday-receipt.webp" style="--ratio: 1200 / 800" alt="Friday, an expense bot, logging a receipt, screen 1 of 4" loading="lazy">
+            <img src="img/portfolio/friday-checks.webp" style="--ratio: 1200 / 800" alt="Friday, an expense bot, duplicate and amount checks, screen 2 of 4" loading="lazy">
+            <img src="img/portfolio/friday-text.webp" style="--ratio: 1200 / 800" alt="Friday, an expense bot, typed expense and category fix, screen 3 of 4" loading="lazy">
+            <img src="img/portfolio/friday-digest.webp" style="--ratio: 1200 / 800" alt="Friday, an expense bot, weekly digest and shared costs, screen 4 of 4" loading="lazy">
+        </div>
+        <div class="screens-foot">
+            <button class="button" type="button" data-step="-1">Previous</button>
+            <button class="button" type="button" data-step="1">Next</button>
+            <p class="position" aria-live="polite"><span>1</span> of 4</p>
+        </div>
+    </dialog>
+
     <dialog class="screens" id="clinic-screens" aria-labelledby="clinic-title">
         <div class="screens-head">
             <div>
@@ -334,9 +489,9 @@
             <button class="button" type="button" data-close>Close</button>
         </div>
         <div class="strip" tabindex="0" role="group" aria-label="Screens, scroll sideways">
-            <img src="img/portfolio/monitoring2.png" style="--ratio: 1920 / 951" alt="Reasons 6 Customer Monitoring Information System, service orders, screen 1 of 5" loading="lazy">
+            <img src="img/portfolio/monitoring2-masked.webp" style="--ratio: 1920 / 951" alt="Reasons 6 Customer Monitoring Information System, service orders, screen 1 of 5" loading="lazy">
             <img src="img/portfolio/monitoring3.png" style="--ratio: 1920 / 952" alt="Reasons 6 Customer Monitoring Information System, new service order, screen 2 of 5" loading="lazy">
-            <img src="img/portfolio/monitoring5.png" style="--ratio: 1920 / 947" alt="Reasons 6 Customer Monitoring Information System, approval prompt, screen 3 of 5" loading="lazy">
+            <img src="img/portfolio/monitoring5-masked.webp" style="--ratio: 1920 / 947" alt="Reasons 6 Customer Monitoring Information System, approval prompt, screen 3 of 5" loading="lazy">
             <img src="img/portfolio/monitoring6.png" style="--ratio: 1920 / 948" alt="Reasons 6 Customer Monitoring Information System, parts stock, screen 4 of 5" loading="lazy">
             <img src="img/portfolio/monitoring1.png" style="--ratio: 1920 / 950" alt="Reasons 6 Customer Monitoring Information System, sign-in, screen 5 of 5" loading="lazy">
         </div>

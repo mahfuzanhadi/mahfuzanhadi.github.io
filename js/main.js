@@ -7,7 +7,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const systems = [...document.querySelectorAll('[data-system]')];
 const cutaways = [...document.querySelectorAll('[data-cutaway]')];
 const openChosen = document.getElementById('open-chosen');
-let chosen = 'clinic';
+let chosen = 'goldstore';
 
 async function choose(button) {
     if (button.dataset.system === chosen) return;
