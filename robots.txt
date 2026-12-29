@@ -1,0 +1,11 @@
+# The page itself uses a noindex tag, so search engines must be able to read it.
+# Do not add "Disallow: /" for all crawlers.
+
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+Disallow: /
