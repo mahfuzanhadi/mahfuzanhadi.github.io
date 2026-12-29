@@ -1,63 +1,81 @@
-$(document).ready(function () {
+// footer year
+document.getElementById('year').textContent = new Date().getFullYear();
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-    let $btns = $('.project-area .button-group button');
+// cutaway: close the current system, then open the chosen one
+const systems = [...document.querySelectorAll('[data-system]')];
+const cutaways = [...document.querySelectorAll('[data-cutaway]')];
+const openChosen = document.getElementById('open-chosen');
+let chosen = 'clinic';
 
+async function choose(button) {
+    if (button.dataset.system === chosen) return;
+    chosen = button.dataset.system;
+    systems.forEach(b => b.setAttribute('aria-pressed', b === button));
+    openChosen.dataset.opens = `${chosen}-screens`;
+    openChosen.textContent = `See ${button.dataset.screens} screens`;
 
-    $btns.click(function (e) {
-
-        $('.project-area .button-group button').removeClass('active');
-        e.target.classList.add('active');
-
-        let selector = $(e.target).attr('data-filter');
-        $('.project-area .grid').isotope({
-            filter: selector
-        });
-
-        return false;
-    })
-
-    $('.project-area .button-group #btn1').trigger('click');
-
-    $('.project-area .grid .test-popup-link').magnificPopup({
-        type: 'image',
-        gallery: { enabled: true }
+    const current = cutaways.find(c => !c.hidden);
+    current.classList.add('closing');
+    await Promise.allSettled(current.getAnimations({ subtree: true }).map(a => a.finished));
+    // a quicker second choice may have finished first; always show the latest one
+    cutaways.forEach(c => {
+        c.classList.remove('closing');
+        c.hidden = c.dataset.cutaway !== chosen;
     });
+}
 
+systems.forEach(b => b.addEventListener('click', () => choose(b)));
 
-    // Owl-carousel
+// project screens
+document.querySelectorAll('[data-opens]').forEach(button => {
+    button.addEventListener('click', () => document.getElementById(button.dataset.opens).showModal());
+});
 
-    $('.site-main .about-area .owl-carousel').owlCarousel({
-        loop: true,
-        autoplay: true,
-        dots: true,
-        responsive: {
-            0: {
-                items: 1
-            },
-            560: {
-                items: 2
-            }
+document.querySelectorAll('.screens').forEach(dialog => {
+    const strip = dialog.querySelector('.strip');
+    const steps = [...dialog.querySelectorAll('[data-step]')];
+
+    // aria-disabled, not disabled: a disabled button would drop keyboard focus at the last screen
+    const updateSteps = () => {
+        const end = strip.scrollWidth - strip.clientWidth;
+        steps[0].setAttribute('aria-disabled', strip.scrollLeft <= 2);
+        steps[1].setAttribute('aria-disabled', strip.scrollLeft >= end - 2);
+
+        // position: the screens mostly in view, such as "1" or "2–4"
+        const view = strip.getBoundingClientRect();
+        const inView = [...strip.children].flatMap((img, i) => {
+            const box = img.getBoundingClientRect();
+            const shown = Math.min(box.right, view.right) - Math.max(box.left, view.left);
+            return shown > Math.min(box.width, view.width) * .6 ? [i + 1] : [];
+        });
+        if (inView.length) {
+            const [first, last] = [inView[0], inView.at(-1)];
+            dialog.querySelector('.position span').textContent = first === last ? first : `${first}–${last}`;
         }
-    })
+    };
 
-    // sticky navigation menu
+    // where the strip is heading, so quick repeated presses add up instead of being swallowed
+    let goal = null;
+    const step = direction => {
+        const lefts = [...strip.children].map(img => img.offsetLeft - strip.firstElementChild.offsetLeft);
+        const end = strip.scrollWidth - strip.clientWidth;
+        const now = goal ?? strip.scrollLeft;
+        const target = direction > 0 ? lefts.find(x => x > now + 5) ?? end : lefts.findLast(x => x < now - 5);
+        if (target === undefined || Math.min(target, end) === strip.scrollLeft) return;
+        goal = Math.min(target, end);
+        strip.scrollTo({ left: goal, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
 
-    let nav_offset_top = $('.header_area').height() + 50;
-
-    function navbarFixed() {
-        if ($('.header_area').length) {
-            $(window).scroll(function () {
-                let scroll = $(window).scrollTop();
-                if (scroll >= nav_offset_top) {
-                    $('.header_area .main-menu').addClass('navbar_fixed');
-                } else {
-                    $('.header_area .main-menu').removeClass('navbar_fixed');
-                }
-            })
-        }
-    }
-
-    navbarFixed();
-
+    steps.forEach(b => b.addEventListener('click', () => step(Number(b.dataset.step))));
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        step(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    strip.addEventListener('scroll', updateSteps, { passive: true });
+    strip.addEventListener('scrollend', () => { goal = null; });
+    new ResizeObserver(updateSteps).observe(strip);
 });
