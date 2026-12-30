@@ -37,6 +37,15 @@ document.querySelectorAll('.screens').forEach(dialog => {
     const strip = dialog.querySelector('.strip');
     const steps = [...dialog.querySelectorAll('[data-step]')];
 
+    // one big screen at a time sits in the middle; smaller ones share the row, and wider ones start at their left edge
+    const place = () => {
+        const [first, last] = [strip.firstElementChild, strip.lastElementChild].map(img => img.offsetWidth);
+        const centred = first > strip.clientWidth / 2 && first < strip.clientWidth;
+        strip.classList.toggle('centred', centred);
+        strip.style.paddingInline = centred ? `${(strip.clientWidth - first) / 2}px ${(strip.clientWidth - last) / 2}px` : '';
+        updateSteps();
+    };
+
     // aria-disabled, not disabled: a disabled button would drop keyboard focus at the last screen
     const updateSteps = () => {
         const end = strip.scrollWidth - strip.clientWidth;
@@ -59,7 +68,10 @@ document.querySelectorAll('.screens').forEach(dialog => {
     // where the strip is heading, so quick repeated presses add up instead of being swallowed
     let goal = null;
     const step = direction => {
-        const lefts = [...strip.children].map(img => img.offsetLeft - strip.firstElementChild.offsetLeft);
+        // half: 0 lines up left edges, .5 lines up middles
+        const half = strip.classList.contains('centred') ? .5 : 0;
+        const spot = img => img.offsetLeft + img.offsetWidth * half;
+        const lefts = [...strip.children].map(img => spot(img) - spot(strip.firstElementChild));
         const end = strip.scrollWidth - strip.clientWidth;
         const now = goal ?? strip.scrollLeft;
         const target = direction > 0 ? lefts.find(x => x > now + 5) ?? end : lefts.findLast(x => x < now - 5);
@@ -77,5 +89,5 @@ document.querySelectorAll('.screens').forEach(dialog => {
     });
     strip.addEventListener('scroll', updateSteps, { passive: true });
     strip.addEventListener('scrollend', () => { goal = null; });
-    new ResizeObserver(updateSteps).observe(strip);
+    new ResizeObserver(place).observe(dialog);
 });

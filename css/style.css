@@ -299,6 +299,7 @@ a:hover { text-decoration-thickness: 2px; }
 .strip {
     display: flex;
     align-items: center;
+    justify-content: safe center;
     gap: 1.5rem;
     min-height: 0;
     padding: 0 var(--gutter);
@@ -321,6 +322,8 @@ a:hover { text-decoration-thickness: 2px; }
     background: var(--ground-line);
     scroll-snap-align: start;
 }
+
+.strip.centred img { scroll-snap-align: center; }
 
 body:has(dialog[open]) { overflow: hidden; }
 
